@@ -1,21 +1,22 @@
-import { Link } from "react-router-dom";
 import type { MovieSearchResult } from "../types/movie";
 import { getImageUrl } from "../api/tmdb";
 
 interface MovieCardProps {
   movie: MovieSearchResult;
+  onClick: (id: number) => void;
 }
 
-export default function MovieCard({ movie }: MovieCardProps) {
+export default function MovieCard({ movie, onClick }: MovieCardProps) {
   const poster = getImageUrl(movie.poster_path, "w300");
 
   return (
-    <Link
-      to={`/movie/${movie.id}`}
-      className="group block rounded-xl overflow-hidden bg-white shadow-md
-        hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+    <button
+      onClick={() => onClick(movie.id)}
+      className="group block rounded-xl overflow-hidden bg-white shadow-md text-left
+        hover:shadow-xl transition-all duration-300 hover:-translate-y-1
+        dark:bg-gray-800"
     >
-      <div className="aspect-[2/3] overflow-hidden bg-gray-200">
+      <div className="aspect-[2/3] overflow-hidden bg-gray-200 dark:bg-gray-700">
         {poster ? (
           <img
             src={poster}
@@ -30,20 +31,20 @@ export default function MovieCard({ movie }: MovieCardProps) {
         )}
       </div>
       <div className="p-3">
-        <h3 className="font-semibold text-gray-900 truncate text-sm">
+        <h3 className="font-semibold text-gray-900 dark:text-white truncate text-sm">
           {movie.title}
         </h3>
         <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             {movie.release_date?.slice(0, 4) || "N/A"}
           </p>
           {movie.vote_average > 0 && (
-            <p className="text-xs text-yellow-600 font-medium">
+            <p className="text-xs text-yellow-600 dark:text-yellow-400 font-medium">
               ★ {movie.vote_average.toFixed(1)}
             </p>
           )}
         </div>
       </div>
-    </Link>
+    </button>
   );
 }

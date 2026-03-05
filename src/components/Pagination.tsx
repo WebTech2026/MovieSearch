@@ -35,9 +35,9 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-2 rounded-lg text-sm font-medium
-          enabled:hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed
-          transition-colors"
+        className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300
+          enabled:hover:bg-gray-100 dark:enabled:hover:bg-gray-700
+          disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
         &larr; Prev
       </button>
@@ -55,7 +55,7 @@ export default function Pagination({
               ${
                 page === currentPage
                   ? "bg-blue-500 text-white"
-                  : "hover:bg-gray-100 text-gray-700"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300"
               }`}
           >
             {page}
@@ -66,9 +66,9 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-2 rounded-lg text-sm font-medium
-          enabled:hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed
-          transition-colors"
+        className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300
+          enabled:hover:bg-gray-100 dark:enabled:hover:bg-gray-700
+          disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
         Next &rarr;
       </button>
